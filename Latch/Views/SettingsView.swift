@@ -3,6 +3,7 @@ import ServiceManagement
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(GlobalHotkey.self) private var hotkey
     @State private var launchAtLogin: Bool?
     @State private var isUpdating = false
     @State private var alert: AlertMessage?
@@ -27,6 +28,35 @@ struct SettingsView: View {
                 }
                 .buttonStyle(.glass)
                 .frame(minHeight: 28)
+            }
+
+            Section("Global Shortcut") {
+                Toggle("Summon Latch from anywhere", isOn: Binding(
+                    get: { hotkey.isEnabled },
+                    set: { hotkey.setEnabled($0) }
+                ))
+
+                LabeledContent("Shortcut") {
+                    HStack(spacing: 8) {
+                        Text(hotkey.combo.isEmpty ? "None" : hotkey.combo.display)
+                            .foregroundStyle(.secondary)
+                        if hotkey.isRecording {
+                            ProgressView()
+                                .controlSize(.small)
+                            Button("Cancel") { hotkey.cancelRecording() }
+                                .buttonStyle(.link)
+                        } else {
+                            Button("Change…") { hotkey.beginRecording() }
+                                .buttonStyle(.glass)
+                        }
+                    }
+                }
+
+                Text(hotkey.isRecording
+                     ? "Press the combination you want, including a modifier key (for example ⌘⇧ Space). Press Esc to cancel."
+                     : "Brings the Latch library to the front from any app. No Accessibility or Input Monitoring permission is required.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
             }
 
             Section("Clipboard & Privacy") {

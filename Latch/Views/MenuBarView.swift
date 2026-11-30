@@ -4,6 +4,7 @@ import SwiftUI
 struct MenuBarView: View {
     @Environment(ClipStore.self) private var store
     @Environment(AppRouting.self) private var routing
+    @Environment(WindowRouter.self) private var windowRouter
     @Environment(\.openWindow) private var openWindow
     @Environment(\.openSettings) private var openSettings
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
@@ -171,7 +172,10 @@ struct MenuBarView: View {
             .padding(10)
         }
         .frame(width: 380)
-        .onAppear { focusedField = .menuBarSearch }
+        .onAppear {
+            focusedField = .menuBarSearch
+            windowRouter.openLibrary = { openWindow(id: "library") }
+        }
         .onChange(of: clips.map(\.id)) { _, ids in
             guard let focusedResultID, !ids.contains(focusedResultID) else { return }
             self.focusedResultID = nil

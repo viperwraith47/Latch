@@ -12,6 +12,8 @@ enum ClipFilter: String, CaseIterable, Identifiable {
 struct LibraryView: View {
     @Environment(ClipStore.self) private var store
     @Environment(AppRouting.self) private var routing
+    @Environment(WindowRouter.self) private var windowRouter
+    @Environment(\.openWindow) private var openWindow
     @AppStorage("library.filter") private var filterRawValue = ClipFilter.all.rawValue
     @AppStorage("library.selection") private var restoredSelection = ""
 
@@ -123,6 +125,7 @@ struct LibraryView: View {
         }
         .onAppear {
             restoreSelection()
+            windowRouter.openLibrary = { openWindow(id: "library") }
         }
         .onReceive(NotificationCenter.default.publisher(for: .selectClip)) { notification in
             guard let id = notification.object as? UUID,

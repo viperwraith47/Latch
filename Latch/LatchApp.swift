@@ -6,6 +6,7 @@ struct LatchApp: App {
     @State private var store: ClipStore?
     @State private var startupError: AlertMessage?
     @State private var routing = AppRouting()
+    @State private var windowRouter = WindowRouter()
     @FocusedValue(\.libraryActions) private var libraryActions
 
     init() {
@@ -15,6 +16,32 @@ struct LatchApp: App {
             _store = State(initialValue: nil)
             _startupError = State(initialValue: error.alertMessage)
         }
+        configureGlobalShortcut()
+    }
+
+    private func configureGlobalShortcut() {
+        let hotkey = GlobalHotkey.shared
+        hotkey.start()
+        hotkey.onSummon = { [windowRouter] in
+            Self.summonShelf(using: windowRouter)
+        }
+    }
+
+    @MainActor
+    private static func summonShelf(using windowRouter: WindowRouter) {
+        if NSApp.isActive, let window = NSApp.mainWindow, window.isVisible {
+            window.close()
+            return
+        }
+        if let window = NSApp.mainWindow {
+            if window.isMiniaturized {
+                window.deminiaturize(nil)
+            }
+            window.makeKeyAndOrderFront(nil)
+        } else {
+            windowRouter.openLibrary?()
+        }
+        NSApp.activate(ignoringOtherApps: true)
     }
 
     var body: some Scene {
@@ -24,6 +51,7 @@ struct LatchApp: App {
                     LibraryView()
                         .environment(store)
                         .environment(routing)
+                        .environment(windowRouter)
                 } else {
                     StartupFailureView(message: startupError)
                 }
@@ -80,6 +108,7 @@ struct LatchApp: App {
                 MenuBarView()
                     .environment(store)
                     .environment(routing)
+                    .environment(windowRouter)
             } else {
                 StartupFailureView(message: startupError)
                     .frame(width: 340)
@@ -93,6 +122,7 @@ struct LatchApp: App {
 
         Settings {
             SettingsView()
+                .environment(GlobalHotkey.shared)
         }
     }
 }

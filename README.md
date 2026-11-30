@@ -13,6 +13,7 @@ Latch is a native macOS clipboard shelf for text you deliberately want to keep. 
 - Delete with **⌘Delete**, including a confirmation and Cancel.
 - Share the same SwiftData library between the main window and menu-bar extra.
 - Optionally register the signed app to launch at login.
+- Summon the library from any app with a system-wide hotkey (default **⌘⇧ Space**, configurable and disableable in Settings). Uses Carbon's `RegisterEventHotKey`; no Accessibility or Input Monitoring permission is required.
 - Empty library, no-results, no-selection, missing-clipboard, and failure states.
 - Native menus, window restoration, light/dark appearance, VoiceOver labels, and standard accessibility behavior.
 
@@ -84,6 +85,7 @@ The 14 Swift Testing tests use an in-memory SwiftData container and a clipboard 
 | `Latch/Support/ClipFiltering.swift` | Search, blank validation, title generation, filtering and ordering |
 | `Latch/Support/AlertMessage.swift` | Identifiable, user-facing LocalizedError presentation |
 | `Latch/Support/LaunchAtLogin.swift` | SMAppService status, registration, unregistration, approval errors |
+| `Latch/Support/GlobalHotkey.swift` | Carbon-based system-wide summon hotkey, configurable combo, window routing |
 
 ### Interface
 
@@ -93,7 +95,7 @@ The 14 Swift Testing tests use an in-memory SwiftData container and a clipboard 
 | `Latch/Views/ClipDetailView.swift` | Read/select saved text, copy, edit, pin and delete controls |
 | `Latch/Views/ClipEditorSheet.swift` | Safe create/edit sheet with validation and accessible fields |
 | `Latch/Views/MenuBarView.swift` | Searchable quick-copy shelf, pin, save, open library and Settings |
-| `Latch/Views/SettingsView.swift` | Native grouped settings form, login control, privacy behavior |
+| `Latch/Views/SettingsView.swift` | Native grouped settings form, login control, global-shortcut recorder, privacy behavior |
 
 ### Tests and configuration
 
@@ -105,7 +107,7 @@ The 14 Swift Testing tests use an in-memory SwiftData container and a clipboard 
 | `LatchTests/TestDoubles.swift` | In-memory clipboard and store construction |
 | `Latch/Resources/Info.plist` | Minimal native app metadata |
 | `Latch/Latch.entitlements` | App Sandbox; no network access |
-| `Latch/Resources/Assets.xcassets/` | App icon catalog; default system icon until custom icon art is supplied |
+| `Latch/Resources/Assets.xcassets/` | Native app icon catalog; programmatically rendered "clipboard shelf" icon for all macOS sizes |
 | `Latch.xcodeproj/xcshareddata/xcschemes/Latch.xcscheme` | Shared build/run/test scheme |
 
 ## Architecture
@@ -115,6 +117,8 @@ The 14 Swift Testing tests use an in-memory SwiftData container and a clipboard 
 Text editing uses `ClipDraft` values, not live bindings to persisted models. Selection or cancellation cannot silently modify a saved item. Editing an item deleted in another surface recreates it as a new saved item rather than failing silently.
 
 `ClipboardService` isolates AppKit's `NSPasteboard`. It verifies `setString` succeeds before the store updates `lastUsedAt`. The test double can fail writes, verifying that the UI never receives a false success. Once a clipboard write succeeds, usage tracking is best-effort: a metadata-save failure cannot turn that successful copy into a false failure. `SMAppService` handles Launch at Login; no launch agent or privileged helper is installed.
+
+The global summon shortcut registers once at launch via `RegisterEventHotKey`. Pressing it brings the library window to the front (or hides it if it is already key); if the window was closed it is reopened. The combination is stored in `UserDefaults` and can be changed or disabled in Settings. Because the hotkey is a Carbon registration rather than a keyboard monitor, it needs no Accessibility or Input Monitoring permission.
 
 ### Liquid Glass
 
@@ -134,7 +138,7 @@ Saved text is persisted by SwiftData in the app's sandboxed application-support 
 
 Delete individual items from the library. Removing the app does not guarantee deletion of its sandboxed data or copies in backups. A persistent-store recovery screen never silently erases the library.
 
-No Info.plist privacy usage keys are required because Latch does not monitor input, access protected files, or use Automation APIs. The optional menu-bar feature uses no global keyboard monitor.
+No Info.plist privacy usage keys are required because Latch does not monitor input, access protected files, or use Automation APIs. The optional global summon shortcut uses Carbon's legacy hotkey API, which needs no Accessibility or Input Monitoring permission and works inside the sandbox.
 
 ## License
 
@@ -151,7 +155,7 @@ On 2026-11-30, all 14 tests passed and the Debug and Release configurations buil
 5. Search title and full text, clear search, pin/unpin, and check Pinned. Confirm sort order after copying an older item.
 6. Verify Copy writes only when explicitly requested, including the menu-bar shelf. Use drag-out and text drop in both directions.
 7. Delete once with Cancel and once with Delete. Confirm selection moves to a valid item and persists correctly after relaunch.
-8. Exercise every shortcut: **⌘N**, **⇧⌘N**, **⌘F**, **⌘Return**, **⌘P**, **⌘Delete**, and **⌘,**. Confirm standard **⌘C/⌘V** still edit text.
+8. Exercise every shortcut: **⌘N**, **⇧⌘N**, **⌘F**, **⌘Return**, **⌘P**, **⌘Delete**, and **⌘,**. Confirm standard **⌘C/⌘V** still edit text. Then, with the global shortcut on, press **⌘⇧ Space** from another app to confirm the library comes to the front (and again to hide it). In Settings, record a different combination and confirm it works and persists across relaunch; disable it and confirm it stops responding.
 9. Open the shelf, create/edit from the shelf, return to the library, and confirm both surfaces share changes.
 10. Toggle Launch at Login. If macOS requests approval, use the Settings button to open Login Items & Extensions; verify off removes registration.
 11. Test light and dark appearance, Reduce Transparency, Increased Contrast, and Reduce Motion in System Settings. Confirm custom glass falls back and content remains opaque/legible.

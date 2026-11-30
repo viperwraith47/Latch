@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		1A2B3C4D5E6F708192A1B2C3 /* GlobalHotkey.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A2B3C4D5E6F708192A1B2C4 /* GlobalHotkey.swift */; };
 		1EA099F8954F06AA4CBD0D56 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DD62627C116F841762FD0486 /* Cocoa.framework */; };
 		27116A3D7C7A9A56B862983D /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DD62627C116F841762FD0486 /* Cocoa.framework */; };
 		2DC26F88AF2574B0019E2F90 /* AppFocus.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4469A9EA133C01A46FB690A /* AppFocus.swift */; };
@@ -14,6 +15,7 @@
 		44613AA96536216AA9BF2970 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8F313CE1406E6F59FB43EB4 /* LibraryView.swift */; };
 		4D34D100AA6CD10B30AD5609 /* LatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A7DB7E2DCDF5704E5FDA82A /* LatchApp.swift */; };
 		72B7B7A4D517A57579589110 /* SavedClip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8D863F978B0AB64D63FAE06D /* SavedClip.swift */; };
+		4D5E6F708192A1B2C3D4E5F6 /* HotkeyComboTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4D5E6F708192A1B2C3D4E60 /* HotkeyComboTests.swift */; };
 		749180AAC5A98CA39BAE7930 /* ClipFilteringTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE7E3B8507E94F4FE67673D8 /* ClipFilteringTests.swift */; };
 		90975FAC9DC009A1D5FBBB3D /* ClipStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72415F6B4F9ACA8669A9F625 /* ClipStoreTests.swift */; };
 		90CB6C8037A43B8DB136FBC3 /* MenuBarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1209F3E360B058E1784C2CA /* MenuBarView.swift */; };
@@ -44,9 +46,11 @@
 /* Begin PBXFileReference section */
 		1137625A1893760DACA28A16 /* Info.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; name = Info.plist; path = Resources/Info.plist; sourceTree = "<group>"; };
 		1548DBAB747FB667F7114929 /* LibraryActions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = LibraryActions.swift; path = Support/LibraryActions.swift; sourceTree = "<group>"; };
+		1A2B3C4D5E6F708192A1B2C4 /* GlobalHotkey.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = GlobalHotkey.swift; path = Support/GlobalHotkey.swift; sourceTree = "<group>"; };
 		2281BEC0450AB0AAF3B0B751 /* Latch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Latch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		28A28EF0CAF8D0B3DBA0391B /* AlertMessage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = AlertMessage.swift; path = Support/AlertMessage.swift; sourceTree = "<group>"; };
 		445BFD98C69B1EFD7CC737E3 /* ClipboardServiceTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClipboardServiceTests.swift; sourceTree = "<group>"; };
+		4D5E6F708192A1B2C3D4E60 /* HotkeyComboTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HotkeyComboTests.swift; sourceTree = "<group>"; };
 		66DFBEFEE445FB07E9F2D48A /* ClipFiltering.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; name = ClipFiltering.swift; path = Support/ClipFiltering.swift; sourceTree = "<group>"; };
 		72415F6B4F9ACA8669A9F625 /* ClipStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ClipStoreTests.swift; sourceTree = "<group>"; };
 		7745B91712E0DD428DF67FB5 /* TestDoubles.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = TestDoubles.swift; sourceTree = "<group>"; };
@@ -115,6 +119,7 @@
 				F8F313CE1406E6F59FB43EB4 /* LibraryView.swift */,
 				C1209F3E360B058E1784C2CA /* MenuBarView.swift */,
 				F007443935D38FA76B4CB53C /* SettingsView.swift */,
+				1A2B3C4D5E6F708192A1B2C4 /* GlobalHotkey.swift */,
 			);
 			name = Sources;
 			path = .;
@@ -127,6 +132,7 @@
 				72415F6B4F9ACA8669A9F625 /* ClipStoreTests.swift */,
 				445BFD98C69B1EFD7CC737E3 /* ClipboardServiceTests.swift */,
 				7745B91712E0DD428DF67FB5 /* TestDoubles.swift */,
+				4D5E6F708192A1B2C3D4E60 /* HotkeyComboTests.swift */,
 			);
 			name = LatchTests;
 			path = LatchTests;
@@ -266,6 +272,7 @@
 				90975FAC9DC009A1D5FBBB3D /* ClipStoreTests.swift in Sources */,
 				F132AC757CE115D46838510C /* ClipboardServiceTests.swift in Sources */,
 				2F8A16842199C1F821CABEB9 /* TestDoubles.swift in Sources */,
+				4D5E6F708192A1B2C3D4E5F6 /* HotkeyComboTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -288,6 +295,7 @@
 				44613AA96536216AA9BF2970 /* LibraryView.swift in Sources */,
 				90CB6C8037A43B8DB136FBC3 /* MenuBarView.swift in Sources */,
 				EF509571A69BF3DBD1CA5FB3 /* SettingsView.swift in Sources */,
+				1A2B3C4D5E6F708192A1B2C3 /* GlobalHotkey.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
