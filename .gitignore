@@ -1,0 +1,33 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Local agent and tool state
+/.zcode/
+/.video_agent/
+/.build-tools/
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+# Build and release output
+/.derived-data/
+/DerivedData/
+/build/
+/dist/
+/out/
+*.xcarchive/
+*.ipa
+*.dmg
+
+# Source/export archives
+/Latch-Source.zip
+
+# Editor state
+*.swp
+*.swo
+*~
